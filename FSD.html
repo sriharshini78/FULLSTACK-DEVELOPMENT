@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(120deg, #89f7fe, #66a6ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .login-box {
+            background: white;
+            padding: 30px;
+            width: 320px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px gray;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 97%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        #message {
+            color: red;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h2>Login Page</h2>
+
+    <form onsubmit="return validateForm()">
+
+        <input type="text" id="username"
+               placeholder="Enter Username">
+
+        <input type="password" id="password"
+               placeholder="Enter Password">
+
+        <button type="submit">Login</button>
+
+        <p id="message"></p>
+
+    </form>
+
+    <div class="footer">
+        <p id="date"></p>
+        <p id="time"></p>
+        <p>Developed by: Sriharshini</p>
+    </div>
+
+</div>
+
+<script>
+
+function validateForm() {
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+    let message = document.getElementById("message");
+
+    // Username validation
+    if (username.length < 8 || username.length > 15) {
+        message.innerHTML =
+        "Username must be 8-15 characters long";
+        return false;
+    }
+
+    // Password validation
+    let upper = /[A-Z]/;
+    let digit = /[0-9]/;
+    let special = /[^A-Za-z0-9\s]/;
+    let space = /\s/;
+
+    if (password.length < 8 || password.length > 15) {
+        message.innerHTML =
+        "Password must be 8-15 characters long";
+        return false;
+    }
+
+    if (!upper.test(password)) {
+        message.innerHTML =
+        "Password must contain one uppercase letter";
+        return false;
+    }
+
+    if (!digit.test(password)) {
+        message.innerHTML =
+        "Password must contain at least one digit";
+        return false;
+    }
+
+    if (space.test(password)) {
+        message.innerHTML =
+        "Password must not contain spaces";
+        return false;
+    }
+
+    if (!special.test(password)) {
+        message.innerHTML =
+        "Password must contain one special character";
+        return false;
+    }
+
+    message.style.color = "green";
+    message.innerHTML = "Login Validation Successful!";
+
+    return false;
+}
+
+
+// Display current date
+document.getElementById("date").innerHTML =
+"Date: " + new Date().toLocaleDateString();
+
+
+// Display live time
+function showTime() {
+    document.getElementById("time").innerHTML =
+    "Time: " + new Date().toLocaleTimeString();
+}
+
+showTime();
+setInterval(showTime, 1000);
+
+</script>
+
+</body>
+</html>
